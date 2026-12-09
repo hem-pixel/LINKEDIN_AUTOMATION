@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Post Creator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d19;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #111a2c;
+    padding: 35px;
+    border: 1px solid #263652;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    background: #0a66c2;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #9baac2;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #dce6f5;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    background: #0b1323;
+    color: white;
+    border: 1px solid #30415e;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 15px;
+    outline: none;
+    line-height: 1.6;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #0a8cff;
+}
+
+textarea::placeholder {
+    color: #65748c;
+}
+
+.upload-box {
+    border: 2px dashed #405574;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    background: #0b1323;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #0a8cff;
+    background: #101e35;
+}
+
+.upload-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #a8b7ce;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.upload-box small {
+    color: #71819a;
+}
+
+#imageUpload {
+    display: none;
+}
+
+.preview-container {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #0b1323;
+    border: 1px solid #30415e;
+    border-radius: 12px;
+}
+
+.preview-container img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.image-info {
+    color: #a8b7ce;
+    font-size: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.remove-btn {
+    margin-top: 12px;
+    background: #3a1d2a;
+    color: #ff8b9b;
+    border: 1px solid #703347;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0878df, #6255df);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(10,120,220,0.3);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    display: block;
+    background: #123526;
+    color: #73e5a7;
+}
+
+.error {
+    display: block;
+    background: #3a1d25;
+    color: #ff9ca8;
+}
+
+.info {
+    display: block;
+    background: #172c47;
+    color: #9bcaff;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #66768e;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 23px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">in</div>
+        <h1>LinkedIn Post Creator</h1>
+        <p>Create and submit your professional LinkedIn content.</p>
+    </div>
+
+    <form id="postForm">
+
+        <label for="content">Your Post Content *</label>
+
+        <textarea
+            id="content"
+            name="content"
+            placeholder="Write your LinkedIn post here..."
+            required
+        ></textarea>
+
+        <label>Upload Image (Optional)</label>
+
+        <label for="imageUpload" class="upload-box">
+            <div class="upload-icon">📸</div>
+            <p><strong>Click to upload an image</strong></p>
+            <small>PNG, JPG, JPEG, WEBP · Maximum 10 MB</small>
+        </label>
+
+        <input
+            type="file"
+            id="imageUpload"
+            name="image"
+            accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+        >
+
+        <div class="preview-container" id="previewContainer">
+            <img id="imagePreview" alt="Selected image preview">
+            <div class="image-info" id="imageInfo"></div>
+            <button type="button" class="remove-btn" id="removeImage">
+                Remove Image ✕
+            </button>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            Submit Post →
+        </button>
+
+        <div class="status" id="status"></div>
+
+    </form>
+
+    <div class="footer">
+        Powered by Make.com Automation
+    </div>
+
+</div>
+
+<script>
+
+// MAKE.COM WEBHOOK
+const WEBHOOK_URL =
+"https://hook.eu1.make.com/nnok7apynnyqbjdyjx587ewxacpqprwh";
+
+const form = document.getElementById("postForm");
+const content = document.getElementById("content");
+const imageUpload = document.getElementById("imageUpload");
+const imagePreview = document.getElementById("imagePreview");
+const previewContainer = document.getElementById("previewContainer");
+const imageInfo = document.getElementById("imageInfo");
+const removeImage = document.getElementById("removeImage");
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("status");
+
+let previewUrl = null;
+
+const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+function showStatus(message, type) {
+    statusBox.textContent = message;
+    statusBox.className = "status " + type;
+}
+
+function clearImagePreview() {
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    imageUpload.value = "";
+    imagePreview.removeAttribute("src");
+    imageInfo.textContent = "";
+    previewContainer.style.display = "none";
+}
+
+imageUpload.addEventListener("change", function () {
+
+    const file = imageUpload.files[0];
+
+    if (!file) return;
+
+    if (!allowedTypes.includes(file.type)) {
+        clearImagePreview();
+        showStatus(
+            "Please upload a JPG, JPEG, PNG or WEBP image.",
+            "error"
+        );
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        clearImagePreview();
+        showStatus("Image size must be below 10 MB.", "error");
+        return;
+    }
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = URL.createObjectURL(file);
+    imagePreview.src = previewUrl;
+
+    imageInfo.textContent =
+        file.name + " · " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+    previewContainer.style.display = "block";
+    statusBox.className = "status";
+});
+
+removeImage.addEventListener("click", function () {
+    clearImagePreview();
+});
+
+// SUBMIT TO MAKE WEBHOOK
+form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const postContent = content.value.trim();
+    const imageFile = imageUpload.files[0];
+
+    if (!postContent) {
+        showStatus("Please enter your LinkedIn post content.", "error");
+        return;
+    }
+
+    if (imageFile && !allowedTypes.includes(imageFile.type)) {
+        showStatus("Please select a supported image format.", "error");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("content", postContent);
+    formData.append("platform", "LinkedIn");
+    formData.append("source", "PostFlow");
+    formData.append("submitted_at", new Date().toISOString());
+
+    if (imageFile) {
+        formData.append("image", imageFile, imageFile.name);
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusBox.className = "status info";
+    statusBox.textContent = "Submitting your post to Make.com...";
+
+    try {
+
+        const response = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error("Webhook returned HTTP " + response.status);
+        }
+
+        showStatus(
+            "Request received by Make.com! Check your Make scenario execution to confirm processing.",
+            "success"
+        );
+
+        form.reset();
+        clearImagePreview();
+
+    } catch (error) {
+
+        console.error("Webhook error:", error);
+
+        showStatus(
+            "Could not confirm the webhook response. Check your Make.com scenario history. If the request reached Make but the browser reports a network/CORS error, use a backend proxy for reliable confirmation.",
+            "error"
+        );
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Post →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
